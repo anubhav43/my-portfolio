@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/red-hat-display/wght.css';
+@import '@fontsource-variable/red-hat-text/wght.css';
+@import '@fontsource-variable/red-hat-mono/wght.css';
+
+/* Colour has a meaning across the site: cyan is network traffic,
+   blue is compute, violet is data, identity and automation. */
+@theme {
+  --color-abyss: #070b24;
+  --color-navy: #0a1030;
+  --color-deck: #111a46;
+  --color-raised: #1a2560;
+  --color-line: #2d3b82;
+  --color-mist: #b0baE6;
+  --color-snow: #f0f3ff;
+  --color-cyan: #45ddf2;
+  --color-blue: #4f7dff;
+  --color-royal: #2546d8;
+  --color-violet: #a98dff;
+
+  --font-display: 'Red Hat Display Variable', 'Red Hat Display', system-ui, sans-serif;
+  --font-sans: 'Red Hat Text Variable', 'Red Hat Text', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono Variable', 'Red Hat Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-navy text-mist font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display text-snow;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-cyan); color: var(--color-abyss); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* Frosted panel, used only where something shows through it. */
+@utility glass {
+  background: rgb(17 26 70 / 0.86);
+  border: 1px solid rgb(140 160 255 / 0.22);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* The one card style used across the site. */
+@utility panel {
+  border-radius: 1rem;
+  border: 1px solid rgb(120 144 255 / 0.2);
+  background: linear-gradient(180deg, rgb(26 37 96 / 0.75), rgb(17 26 70 / 0.75));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+/* Page column. The menu, every section and the footer share these edges. */
+@utility page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+/* Isometric floor grid, the same 30-degree angle as the hero drawing. */
+@utility iso-grid {
+  background-image:
+    repeating-linear-gradient(30deg, rgb(79 125 255 / 0.13) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(-30deg, rgb(79 125 255 / 0.13) 0 1px, transparent 1px 44px);
+}
+
+/* Hero drawing: labels are sized in drawing units, so they grow on small screens to stay readable. */
+.scene-label {
+  font: 700 17px var(--font-sans);
+  fill: var(--color-snow);
+  paint-order: stroke;
+  stroke: var(--color-navy);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+}
+@media (max-width: 640px) {
+  .scene-label { font-size: 25px; }
+}
+.scene-node { cursor: pointer; outline: none; }
+.scene-node .ring { opacity: 0; transition: opacity 0.2s; }
+.scene-node:focus-visible .ring, .scene-node[aria-pressed='true'] .ring { opacity: 1; }
+
+/* Dashes that run along a connector in the project diagram. */
+.flow-line { animation: flow 1.1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -16; } }
