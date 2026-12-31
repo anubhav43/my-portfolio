@@ -16,7 +16,7 @@ export default function Footer() {
           <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3">
             {navigation.map(({ id, label }) => <li key={id}><a href={`#${id}`} className="block py-1.5 transition-colors hover:text-cyan">{label}</a></li>)}
           </ul>
-          <Button href="#home" variant="secondary" icon={ArrowUp}>Home</Button>
+          <Button href="#home" variant="secondary" icon={ArrowUp}>Back to top</Button>
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/60 pt-5">
           <p>{footer.credit}</p>
