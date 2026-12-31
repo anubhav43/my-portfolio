@@ -8,7 +8,7 @@
 import {
   Activity, Archive, BadgeCheck, Blocks, Braces, Cable, ChefHat, Container, Database, FileCode, FileKey, GitBranch,
   Github, Globe, GraduationCap, HardDrive, KeyRound, Lock, MapPin, Monitor, Network, PlayCircle, Server, Settings2, ShieldCheck,
-  Split, SquareTerminal, Table, Workflow,
+   Split, SquareTerminal, Table, Workflow, Package,
 } from 'lucide-react';
 
 export const profile = {
@@ -82,13 +82,14 @@ export const skillGroups = [
     ],
   },
   {
-    title: 'DevOps and CI/CD', tone: 'violet',
+    title: 'CI/CD and build tools', tone: 'violet',
     skills: [
       { name: 'Docker', icon: Container, stages: ['build', 'run'] },
       { name: 'Jenkins', icon: Workflow, stages: ['build'] },
       { name: 'Git', icon: GitBranch, stages: ['code'] },
       { name: 'GitHub', icon: Github, stages: ['code'] },
       { name: 'GitHub Actions', icon: PlayCircle, stages: ['build'] },
+      { name: 'Maven', icon: Package, stages: ['build'] },
     ],
   },
   {
