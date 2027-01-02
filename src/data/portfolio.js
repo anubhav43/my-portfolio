@@ -26,7 +26,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/anubhav-ashok-sharma/',
 
   // Put your PDF in the public folder, then write its name here: 'resume.pdf'
-  resume: 'Anubhav_Sharma_DevOps_Engineer_Resume.pdf',
+  resume: 'Anubhav_Sharma_DevOps_Engineer.pdf',
 };
 
 export const navigation = [
